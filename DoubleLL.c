@@ -2,61 +2,58 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-struct Node {
+struct Node
+{
     int data;
     struct Node *prev;
     struct Node *next;
 };
 
-// Forward Traversal
-void traversal(struct Node *head) {
+void traversal(struct Node *head)
+{
     struct Node *p = head;
 
-    while (p != NULL) {
-        printf("%d ", p->data);
+    while (p != NULL)
+    {
+        printf("%d -> ", p->data);
         p = p->next;
     }
 
     printf("NULL\n");
 }
 
-// Backward Traversal
-void reverseTraversal(struct Node *head) {
-    if (head == NULL) {
-        printf("List is empty\n");
-        return;
-    }
-
+void reverseTraversal(struct Node *head)
+{
     struct Node *p = head;
 
-    while (p->next != NULL) {
-        p = p->next;
-    }
+    if (head == NULL)
+        return;
 
-    while (p != NULL) {
-        printf("%d ", p->data);
+    while (p->next != NULL)
+        p = p->next;
+
+    while (p != NULL)
+    {
+        printf("%d -> ", p->data);
         p = p->prev;
     }
 
     printf("NULL\n");
 }
 
-// Insertion at Beginning
-struct Node *insbeg(struct Node *head, int value) {
+struct Node* insbeg(struct Node *head, int value)
+{
     struct Node *new = malloc(sizeof(struct Node));
 
-    if (new == NULL) {
-        printf("Memory not allocated\n");
+    if (new == NULL)
         return head;
-    }
 
     new->data = value;
     new->prev = NULL;
     new->next = head;
 
-    if (head != NULL) {
+    if (head != NULL)
         head->prev = new;
-    }
 
     head = new;
 
@@ -64,28 +61,27 @@ struct Node *insbeg(struct Node *head, int value) {
     return head;
 }
 
-// Insertion at End
-struct Node *insend(struct Node *head, int value) {
+struct Node* insend(struct Node *head, int value)
+{
     struct Node *new = malloc(sizeof(struct Node));
 
-    if (new == NULL) {
-        printf("Memory not allocated\n");
+    if (new == NULL)
         return head;
-    }
 
     new->data = value;
     new->next = NULL;
 
-    if (head == NULL) {
+    if (head == NULL)
+    {
         new->prev = NULL;
         head = new;
     }
-    else {
+    else
+    {
         struct Node *p = head;
 
-        while (p->next != NULL) {
+        while (p->next != NULL)
             p = p->next;
-        }
 
         p->next = new;
         new->prev = p;
@@ -95,43 +91,33 @@ struct Node *insend(struct Node *head, int value) {
     return head;
 }
 
-// Insertion at Any Position
-struct Node *insatany(struct Node *head, int value, int pos) {
-    if (pos < 1) {
-        printf("Invalid position\n");
+struct Node* insatany(struct Node *head, int value, int pos)
+{
+    if (pos < 1)
         return head;
-    }
 
-    if (pos == 1) {
+    if (pos == 1)
         return insbeg(head, value);
-    }
 
     struct Node *p = head;
 
-    for (int i = 1; i < pos - 1 && p != NULL; i++) {
+    for (int i = 1; i < pos - 1 && p != NULL; i++)
         p = p->next;
-    }
 
-    if (p == NULL) {
-        printf("Invalid position\n");
+    if (p == NULL)
         return head;
-    }
 
     struct Node *new = malloc(sizeof(struct Node));
 
-    if (new == NULL) {
-        printf("Memory not allocated\n");
+    if (new == NULL)
         return head;
-    }
 
     new->data = value;
-
-    new->next = p->next;
     new->prev = p;
+    new->next = p->next;
 
-    if (p->next != NULL) {
+    if (p->next != NULL)
         p->next->prev = new;
-    }
 
     p->next = new;
 
@@ -139,20 +125,16 @@ struct Node *insatany(struct Node *head, int value, int pos) {
     return head;
 }
 
-// Deletion at Beginning
-struct Node *delbeg(struct Node *head) {
-    if (head == NULL) {
-        printf("List is empty\n");
+struct Node* delbeg(struct Node *head)
+{
+    if (head == NULL)
         return head;
-    }
 
     struct Node *temp = head;
-
     head = head->next;
 
-    if (head != NULL) {
+    if (head != NULL)
         head->prev = NULL;
-    }
 
     free(temp);
 
@@ -160,26 +142,24 @@ struct Node *delbeg(struct Node *head) {
     return head;
 }
 
-// Deletion at End
-struct Node *delend(struct Node *head) {
-    if (head == NULL) {
-        printf("List is empty\n");
+struct Node* delend(struct Node *head)
+{
+    if (head == NULL)
         return head;
-    }
 
-    if (head->next == NULL) {
+    struct Node *p = head;
+
+    if (head->next == NULL)
+    {
         free(head);
         head = NULL;
     }
-    else {
-        struct Node *p = head;
-
-        while (p->next != NULL) {
+    else
+    {
+        while (p->next != NULL)
             p = p->next;
-        }
 
         p->prev->next = NULL;
-
         free(p);
     }
 
@@ -187,38 +167,26 @@ struct Node *delend(struct Node *head) {
     return head;
 }
 
-// Deletion at Any Position
-struct Node *delatany(struct Node *head, int pos) {
-    if (head == NULL) {
-        printf("List is empty\n");
+struct Node* delatany(struct Node *head, int pos)
+{
+    if (head == NULL || pos < 1)
         return head;
-    }
 
-    if (pos < 1) {
-        printf("Invalid position\n");
-        return head;
-    }
-
-    if (pos == 1) {
+    if (pos == 1)
         return delbeg(head);
-    }
 
     struct Node *p = head;
 
-    for (int i = 1; i < pos && p != NULL; i++) {
+    for (int i = 1; i < pos && p != NULL; i++)
         p = p->next;
-    }
 
-    if (p == NULL) {
-        printf("Invalid position\n");
+    if (p == NULL)
         return head;
-    }
 
     p->prev->next = p->next;
 
-    if (p->next != NULL) {
+    if (p->next != NULL)
         p->next->prev = p->prev;
-    }
 
     free(p);
 
@@ -226,73 +194,48 @@ struct Node *delatany(struct Node *head, int pos) {
     return head;
 }
 
-// Free All Remaining Nodes
-void freeList(struct Node *head) {
-    while (head != NULL) {
+void freeList(struct Node *head)
+{
+    while (head != NULL)
+    {
         struct Node *temp = head;
         head = head->next;
         free(temp);
     }
 }
 
-int main() {
+int main()
+{
     struct Node *head = NULL;
 
-    struct Node *first = malloc(sizeof(struct Node));
-    struct Node *second = malloc(sizeof(struct Node));
-    struct Node *third = malloc(sizeof(struct Node));
+    head = insbeg(head, 10);
+    head = insend(head, 20);
+    head = insend(head, 30);
 
-    if (first == NULL || second == NULL || third == NULL) {
-        printf("Memory not allocated\n");
-
-        free(first);
-        free(second);
-        free(third);
-
-        return 1;
-    }
-
-    first->data = 10;
-    second->data = 20;
-    third->data = 30;
-
-    first->prev = NULL;
-    first->next = second;
-
-    second->prev = first;
-    second->next = third;
-
-    third->prev = second;
-    third->next = NULL;
-
-    head = first;
-
-    printf("Initial List: ");
-    traversal(head);
-
-    // Insertion at Beginning
+    printf("\nInsertion at Beginning:\n");
     head = insbeg(head, 5);
 
-    // Insertion at End
+    printf("\nInsertion at End:\n");
     head = insend(head, 40);
 
-    // Insertion at Any Position
+    printf("\nInsertion at Position 3:\n");
     head = insatany(head, 25, 3);
 
-    // Deletion at Beginning
+    printf("\nDeletion at Beginning:\n");
     head = delbeg(head);
 
-    // Deletion at End
+    printf("\nDeletion at End:\n");
     head = delend(head);
 
-    // Deletion at Any Position
+    printf("\nDeletion at Position 2:\n");
     head = delatany(head, 2);
 
-    // Reverse Traversal
-    printf("Reverse Traversal: ");
+    printf("\nForward Traversal:\n");
+    traversal(head);
+
+    printf("\nBackward Traversal:\n");
     reverseTraversal(head);
 
-    // Free Remaining Nodes
     freeList(head);
 
     return 0;
