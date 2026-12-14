@@ -1,3 +1,4 @@
+# Data-Structures
 ## Overview
 
 This repository contains implementations of fundamental data structures and algorithms using the C programming language.
@@ -15,6 +16,7 @@ All programs are written with an emphasis on simplicity, readability, correctnes
 | Doubly Linked List | Insertion, deletion and reverse traversal |
 | Circular Linked List | Insertion, deletion and traversal |
 | Stack | Array and linked list implementations |
+| Queue | Queue operations |
 | Searching | Linear and binary search |
 | Sorting | Fundamental sorting algorithms |
 
